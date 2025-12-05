@@ -17,8 +17,8 @@ services:
     volumes:
       - ./entrypoint.sh:/entrypoint.sh
       - db2data:/database
-    # networks:
-    #   - tjchile_network
+    networks:
+      - db2_net
     stop_grace_period: 120s
     entrypoint: ['/entrypoint.sh']
     healthcheck:
@@ -35,3 +35,7 @@ services:
 
 volumes:
   db2data:
+
+networks:
+  db2_net:
+    external: true

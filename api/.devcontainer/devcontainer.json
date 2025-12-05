@@ -2,8 +2,10 @@
   "name": "DotNet8 WebAPI DevContainer",
   "dockerFile": "Dockerfile",
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "forwardPorts": [5000, 5001],
-  "runArgs": ["--name", "prototype_dotnet_api"],
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [80, 5000],
+  "appPort": [80, 5000],
+  "runArgs": ["--name", "prototype_dotnet_api", "--network", "db2_net"],
   "customizations": {
     "vscode": {
       "extensions": ["ms-dotnettools.csharp", "ms-azuretools.vscode-docker"]

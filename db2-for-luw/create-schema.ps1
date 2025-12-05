@@ -33,7 +33,7 @@ if (-not $started) {
 }
 
 Write-Host "Esperando que DB2 termine de iniciar..." -ForegroundColor Cyan
-Start-Sleep -Seconds 20
+Start-Sleep -Seconds 2
 
 # Copiar SQL al contenedor
 Write-Host "Copiando scripts SQL..." -ForegroundColor Yellow

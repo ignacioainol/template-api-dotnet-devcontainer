@@ -45,3 +45,18 @@ RUN groupadd --gid $USER_GID $USERNAME && \
 
 USER $USERNAME
 WORKDIR /workspace
+
+# ===== INSTALAR NGINX =====
+USER root
+
+RUN apt-get update && apt-get install -y nginx && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copiar configuración de NGINX
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Habilitar puertos 80 y 5000
+EXPOSE 80
+EXPOSE 5000
+
+
